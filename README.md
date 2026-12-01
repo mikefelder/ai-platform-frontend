@@ -126,7 +126,6 @@ mock-server.mjs        # Local dev mock API (Node.js, port 3001)
 nginx.conf             # Production reverse proxy config
 Dockerfile             # Multi-stage: node build → nginx serve
 vite.config.ts         # Vite config with dev proxy
-.npmrc                 # Approved npm feed
 docker/                # Runtime secret validation
 tests/                 # API and container security regression tests
 ```
@@ -278,7 +277,7 @@ Security updates include Vite 8.3.5, PostCSS 8.5.32, Babel 7.29.7, and other
 compatible transitive fixes. The `minimatch` override selects the patched 11.x
 line for ESLint and typescript-eslint because their 10.x dependency ranges
 include GHSA-g3hv-75wg-m249; retain it until upstream ranges include the fix.
-All lockfile tarballs use the approved npm feed and retain integrity hashes.
+Lockfile tarballs use the public npm registry and retain integrity hashes.
 
 The security-validation workflow builds, runs regression checks, audits all
 dependencies, and publishes CodeQL analysis. It replaces the broken, unvalidated
