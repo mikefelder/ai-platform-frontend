@@ -1,8 +1,16 @@
 version: 2
 
+registries:
+  npm-feed:
+    type: npm-registry
+    url: https://packagefeedproxy.microsoft.io/npm/
+    replaces-base: true
+
 updates:
   - package-ecosystem: "npm"
     directory: "/"
+    registries:
+      - npm-feed
     schedule:
       interval: "weekly"
       day: "monday"
