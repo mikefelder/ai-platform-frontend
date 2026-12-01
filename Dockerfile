@@ -2,7 +2,7 @@
 FROM node:26-alpine AS build
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --registry=https://packagefeedproxy.microsoft.io/npm/ --replace-registry-host=always --no-audit --no-fund
+RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
